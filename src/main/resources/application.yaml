@@ -1,0 +1,18 @@
+server:
+    port: 2345
+    ssl:
+        enabled: false
+app:
+    config:
+        rest-template:
+            connect-timeout: 5000
+            read-timeout: 10000
+        client-service-url: https://api.genderize.io
+spring:
+    application:
+        name: classifyApi
+
+#logging level configuration
+logging:
+    level:
+        root: info
