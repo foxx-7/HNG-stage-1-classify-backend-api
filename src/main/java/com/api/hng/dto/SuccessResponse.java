@@ -2,7 +2,7 @@ package com.api.hng.dto;
 
 import lombok.*;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 
 @AllArgsConstructor
 @NoArgsConstructor
@@ -14,5 +14,5 @@ public class SuccessResponse {
     private float probability;
     private long sampleSize;
     private boolean isConfident;
-    private LocalDateTime processedAt;
+    private Instant processedAt;
 }

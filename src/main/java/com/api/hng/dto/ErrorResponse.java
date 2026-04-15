@@ -3,7 +3,7 @@ package com.api.hng.dto;
 import lombok.*;
 import org.springframework.http.HttpStatus;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 
 @Getter
 @NoArgsConstructor
@@ -13,5 +13,5 @@ public class ErrorResponse {
     private String error;
     private String message;
     private HttpStatus statusCode;
-    private LocalDateTime timeStamp;
+    private Instant timeStamp;
 }

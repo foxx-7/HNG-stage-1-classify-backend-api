@@ -15,7 +15,7 @@ import org.springframework.web.client.RestTemplate;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.nio.charset.StandardCharsets;
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.Optional;
 
 @Service
@@ -34,7 +34,7 @@ public class ClassificationService {
 
         //return bad-request http response if the required name parameter is missing
         if (profileName==null || profileName.isBlank()){
-            log.error("blank profile name provided: {}",LocalDateTime.now());
+            log.error("blank profile name provided: {}", Instant.now());
             throw new BadRequestException("profile name is blank or null");
         }
 
@@ -70,7 +70,7 @@ public class ClassificationService {
                 .sampleSize(profileData.getCount())
                 .probability(profileData.getProbability())
                 .isConfident(determineConfidence(profileData.getCount(), profileData.getProbability()))
-                .processedAt(LocalDateTime.now())
+                .processedAt(Instant.now())
                 .build();
     }
 

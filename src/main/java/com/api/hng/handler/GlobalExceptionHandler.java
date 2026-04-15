@@ -11,10 +11,10 @@ import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.method.annotation.HandlerMethodValidationException;
 
 import java.net.URISyntaxException;
-import java.time.LocalDateTime;
+import java.time.Instant;
 
 @RestControllerAdvice
-public class GlobalExceptionhandler {
+public class GlobalExceptionHandler {
 
     @ExceptionHandler(NotFoundException.class)
     public ResponseEntity<@NonNull ErrorResponse> handleResourceNotFound(NotFoundException e){
@@ -22,7 +22,7 @@ public class GlobalExceptionhandler {
                 .error("resource not found")
                 .message(e.getMessage())
                 .statusCode(HttpStatus.NOT_FOUND)
-                .timeStamp(LocalDateTime.now())
+                .timeStamp(Instant.now())
                 .build();
 
         return ResponseEntity.status(errorResponse.getStatusCode()).body(errorResponse);
@@ -34,7 +34,7 @@ public class GlobalExceptionhandler {
                 .error("bad request")
                 .message(e.getMessage())
                 .statusCode(HttpStatus.BAD_REQUEST)
-                .timeStamp(LocalDateTime.now())
+                .timeStamp(Instant.now())
                 .build();
 
         return ResponseEntity.status(errorResponse.getStatusCode()).body(errorResponse);
@@ -46,7 +46,7 @@ public class GlobalExceptionhandler {
                 .error("unprocessable entity")
                 .message(e.getMessage())
                 .statusCode(HttpStatus.UNPROCESSABLE_CONTENT)
-                .timeStamp(LocalDateTime.now())
+                .timeStamp(Instant.now())
                 .build();
 
         return ResponseEntity.status(errorResponse.getStatusCode()).body(errorResponse);
@@ -58,7 +58,7 @@ public class GlobalExceptionhandler {
                 .error("missing content")
                 .message(e.getMessage())
                 .statusCode(HttpStatus.NOT_ACCEPTABLE)
-                .timeStamp(LocalDateTime.now())
+                .timeStamp(Instant.now())
                 .build();
 
         return ResponseEntity.status(errorResponse.getStatusCode()).body(errorResponse);
@@ -70,7 +70,7 @@ public class GlobalExceptionhandler {
                 .error("upstream server failure")
                 .message(e.getMessage())
                 .statusCode(HttpStatus.INTERNAL_SERVER_ERROR)
-                .timeStamp(LocalDateTime.now())
+                .timeStamp(Instant.now())
                 .build();
 
         return ResponseEntity.status(errorResponse.getStatusCode()).body(errorResponse);
@@ -82,7 +82,7 @@ public class GlobalExceptionhandler {
                 .error("bad gateway encountered")
                 .message(e.getMessage())
                .statusCode(HttpStatus.BAD_GATEWAY)
-                .timeStamp(LocalDateTime.now())
+                .timeStamp(Instant.now())
                 .build();
 
         return ResponseEntity.status(errorResponse.getStatusCode()).body(errorResponse);
@@ -94,7 +94,7 @@ public class GlobalExceptionhandler {
                 .error("server error")
                 .message(e.getMessage()+" :error while trying to contact https://api.genderize.io")
                 .statusCode(HttpStatus.INTERNAL_SERVER_ERROR)
-                .timeStamp(LocalDateTime.now())
+                .timeStamp(Instant.now())
                 .build();
 
         return ResponseEntity.status(errorResponse.getStatusCode()).body(errorResponse);
@@ -106,7 +106,7 @@ public class GlobalExceptionhandler {
                 .error("bad request")
                 .message(e.getMessage()+" :name must not be blank and only contain alphabet characters")
                 .statusCode(HttpStatus.BAD_REQUEST)
-                .timeStamp(LocalDateTime.now())
+                .timeStamp(Instant.now())
                 .build();
 
         return ResponseEntity.status(errorResponse.getStatusCode()).body(errorResponse);
@@ -118,7 +118,7 @@ public class GlobalExceptionhandler {
                 .error("bad request")
                 .message(e.getMessage())
                 .statusCode(HttpStatus.BAD_REQUEST)
-                .timeStamp(LocalDateTime.now())
+                .timeStamp(Instant.now())
                 .build();
 
         return ResponseEntity.status(errorResponse.getStatusCode()).body(errorResponse);
