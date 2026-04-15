@@ -45,7 +45,7 @@ public class GlobalExceptionHandler {
         final ErrorResponse errorResponse = ErrorResponse.builder()
                 .error("unprocessable entity")
                 .message(e.getMessage())
-                .statusCode(HttpStatus.UNPROCESSABLE_CONTENT)
+                .statusCode(HttpStatus.UNPROCESSABLE_ENTITY)
                 .timeStamp(Instant.now())
                 .build();
 
