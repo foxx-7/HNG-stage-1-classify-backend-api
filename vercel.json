@@ -1,0 +1,12 @@
+{
+  "functions": {
+    "api/**/*.java": {
+      "runtime": "vercel-openjdk@1.0.1"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/(.*)", "destination": "api/main.java"
+    }
+  ]
+}
