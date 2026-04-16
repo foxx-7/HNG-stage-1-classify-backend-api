@@ -1,6 +1,7 @@
 package com.api.hng.service;
 
 import com.api.hng.dto.ProfileData;
+import com.api.hng.dto.SuccessEntity;
 import com.api.hng.dto.SuccessResponse;
 import com.api.hng.exception.*;
 import lombok.NonNull;
@@ -30,7 +31,7 @@ public class ClassificationService {
     private String genderizeApiUrl;
 
     //fetch and process upstream profile data
-    public SuccessResponse classifyProfile(String profileName) throws URISyntaxException{
+    public SuccessEntity classifyProfile(String profileName) throws URISyntaxException{
 
         //return bad-request http response if the required name parameter is missing
         if (profileName==null || profileName.isBlank()){
@@ -44,6 +45,10 @@ public class ClassificationService {
 
         final ProfileData responseBody= Optional.ofNullable(response.getBody())
                         .orElseThrow(()-> new MissingContentException("missing response body"));
+
+        if(response.getBody().getCount()==0 || response.getBody().getGender()==null){
+            throw new NotFoundException("No prediction available for the provided name");
+        }
 
         log.info("processing data: {}", responseBody);
        log.info("upstream server responded with status code: {}", response.getStatusCode());
@@ -60,18 +65,20 @@ public class ClassificationService {
     }
 
     //upstream data processor
-    private SuccessResponse processProfile(ProfileData profileData){
+    private SuccessEntity processProfile(ProfileData profileData){
 
         log.info("data for user: {} processed successfully",profileData.getName());
 
-        return SuccessResponse.builder()
+        final boolean confidence = determineConfidence(profileData.getCount(), profileData.getProbability());
+        SuccessResponse successResponse=SuccessResponse.builder()
                 .name(profileData.getName())
                 .gender(profileData.getGender())
-                .sampleSize(profileData.getCount())
+                .sample_size(profileData.getCount())
                 .probability(profileData.getProbability())
-                .isConfident(determineConfidence(profileData.getCount(), profileData.getProbability()))
-                .processedAt(Instant.now())
+                .is_confident(confidence)
+                .processed_at(Instant.now())
                 .build();
+        return new SuccessEntity("success", successResponse);
     }
 
     private ResponseEntity<@NonNull ProfileData> fetchProfileData(String name) throws URISyntaxException {
@@ -82,7 +89,10 @@ public class ClassificationService {
 
     }
     //function to determine if the user is confident;
-    private boolean determineConfidence(long count, float probability) {
-        return count>=100 && probability>=0.7;
+    private boolean determineConfidence(int count, float probability) {
+        if (count>=100&&probability>=0.7){
+            return true;
+        }
+        return false;
     }
 }

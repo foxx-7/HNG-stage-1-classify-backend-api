@@ -6,6 +6,6 @@ import lombok.Data;
 public class ProfileData {
     private String name;
     private String gender;
-    private long count;
+    private int count;
     private float probability;
 }

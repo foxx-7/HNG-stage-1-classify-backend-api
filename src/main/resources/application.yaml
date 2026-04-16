@@ -19,3 +19,11 @@ spring:
 logging:
     level:
         root: info
+
+
+
+    #FROM eclipse-temurin:17-jre-alpine
+    #ENV TZ=UTC
+    #COPY hng-0.0.1-SNAPSHOT.jar
+    #EXPOSE 2345
+    #CMD ["java", "-jar", "app.jar"]

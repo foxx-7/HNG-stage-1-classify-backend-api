@@ -10,8 +10,6 @@ import java.time.Instant;
 @AllArgsConstructor
 @Builder
 public class ErrorResponse {
-    private String error;
+    private String status;
     private String message;
-    private HttpStatus statusCode;
-    private Instant timeStamp;
 }

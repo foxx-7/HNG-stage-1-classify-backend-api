@@ -1,5 +1,6 @@
 package com.api.hng.controller;
 
+import com.api.hng.dto.SuccessEntity;
 import com.api.hng.dto.SuccessResponse;
 import com.api.hng.exception.BadRequestException;
 import com.api.hng.service.ClassificationService;
@@ -16,14 +17,13 @@ import java.net.URISyntaxException;
 @RestController
 @RequestMapping("/api")
 @RequiredArgsConstructor
-@CrossOrigin(origins = "*")
 @Slf4j
 public class ClassifyController {
 
     private final ClassificationService classificationService;
 
-    @GetMapping("/classify/")
-    public ResponseEntity<@NonNull SuccessResponse> classifyUserProfile(@RequestParam  @Pattern(regexp = "^[a-zA-Z\\s]+$")String name){
+    @GetMapping("/classify")
+    public ResponseEntity<@NonNull SuccessEntity> classifyUserProfile(@RequestParam  @Pattern(regexp = "^[a-zA-Z\\s]+$")String name){
         //@Pattern(regexp = "^[a-zA-Z\\s]+$")
 
         log.info("incoming request received for user: {}", name);

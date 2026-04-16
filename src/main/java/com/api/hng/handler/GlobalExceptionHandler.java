@@ -11,7 +11,6 @@ import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.method.annotation.HandlerMethodValidationException;
 
 import java.net.URISyntaxException;
-import java.time.Instant;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -19,108 +18,89 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(NotFoundException.class)
     public ResponseEntity<@NonNull ErrorResponse> handleResourceNotFound(NotFoundException e){
         final ErrorResponse errorResponse = ErrorResponse.builder()
-                .error("resource not found")
+                .status("resource not found")
                 .message(e.getMessage())
-                .statusCode(HttpStatus.NOT_FOUND)
-                .timeStamp(Instant.now())
                 .build();
 
-        return ResponseEntity.status(errorResponse.getStatusCode()).body(errorResponse);
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(errorResponse);
     }
 
     @ExceptionHandler(BadRequestException.class)
     public ResponseEntity<@NonNull ErrorResponse> handleBadRequest(BadRequestException e){
         final ErrorResponse errorResponse = ErrorResponse.builder()
-                .error("bad request")
+                .status("bad request")
                 .message(e.getMessage())
-                .statusCode(HttpStatus.BAD_REQUEST)
-                .timeStamp(Instant.now())
                 .build();
 
-        return ResponseEntity.status(errorResponse.getStatusCode()).body(errorResponse);
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errorResponse);
     }
 
     @ExceptionHandler(UnprocessableEntityException.class)
     public ResponseEntity<@NonNull ErrorResponse> handleUnprocessableEntity(UnprocessableEntityException e){
         final ErrorResponse errorResponse = ErrorResponse.builder()
-                .error("unprocessable entity")
+                .status("error")
                 .message(e.getMessage())
-                .statusCode(HttpStatus.UNPROCESSABLE_ENTITY)
-                .timeStamp(Instant.now())
                 .build();
 
-        return ResponseEntity.status(errorResponse.getStatusCode()).body(errorResponse);
+        return ResponseEntity.status(HttpStatus.UNPROCESSABLE_CONTENT).body(errorResponse);
     }
 
     @ExceptionHandler(MissingContentException.class)
     public ResponseEntity<@NonNull ErrorResponse> handleMissingContent(MissingContentException e){
         final ErrorResponse errorResponse = ErrorResponse.builder()
-                .error("missing content")
+                .status("missing content")
                 .message(e.getMessage())
-                .statusCode(HttpStatus.NOT_ACCEPTABLE)
-                .timeStamp(Instant.now())
                 .build();
 
-        return ResponseEntity.status(errorResponse.getStatusCode()).body(errorResponse);
+        return ResponseEntity.status(HttpStatus.NOT_ACCEPTABLE).body(errorResponse);
     }
 
     @ExceptionHandler(UpstreamServerFailureException.class)
     public ResponseEntity<@NonNull ErrorResponse> handleUpstreamFailure(UpstreamServerFailureException e){
         final ErrorResponse errorResponse = ErrorResponse.builder()
-                .error("upstream server failure")
+                .status("error")
                 .message(e.getMessage())
-                .statusCode(HttpStatus.INTERNAL_SERVER_ERROR)
-                .timeStamp(Instant.now())
                 .build();
 
-        return ResponseEntity.status(errorResponse.getStatusCode()).body(errorResponse);
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(errorResponse);
     }
 
     @ExceptionHandler(BadGateWayException.class)
     public ResponseEntity<@NonNull ErrorResponse> handleBadGateWay(BadGateWayException e){
         final ErrorResponse errorResponse = ErrorResponse.builder()
-                .error("bad gateway encountered")
+                .status("error")
                 .message(e.getMessage())
-               .statusCode(HttpStatus.BAD_GATEWAY)
-                .timeStamp(Instant.now())
                 .build();
 
-        return ResponseEntity.status(errorResponse.getStatusCode()).body(errorResponse);
+        return ResponseEntity.status(HttpStatus.BAD_GATEWAY).body(errorResponse);
     }
 
     @ExceptionHandler(ResourceAccessException.class)
     public ResponseEntity<@NonNull ErrorResponse> handleResourceAccessException(ResourceAccessException e){
         final ErrorResponse errorResponse = ErrorResponse.builder()
-                .error("server error")
+                .status("error")
                 .message(e.getMessage()+" :error while trying to contact https://api.genderize.io")
-                .statusCode(HttpStatus.INTERNAL_SERVER_ERROR)
-                .timeStamp(Instant.now())
                 .build();
 
-        return ResponseEntity.status(errorResponse.getStatusCode()).body(errorResponse);
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(errorResponse);
     }
 
     @ExceptionHandler(HandlerMethodValidationException.class)
     public ResponseEntity<@NonNull ErrorResponse> handleHandlerMethodValidationException(HandlerMethodValidationException e){
         final ErrorResponse errorResponse = ErrorResponse.builder()
-                .error("bad request")
-                .message(e.getMessage()+" :name must not be blank and only contain alphabet characters")
-                .statusCode(HttpStatus.BAD_REQUEST)
-                .timeStamp(Instant.now())
+                .status("error")
+                .message("name is not a string")
                 .build();
-
-        return ResponseEntity.status(errorResponse.getStatusCode()).body(errorResponse);
+        return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(errorResponse);
     }
 
     @ExceptionHandler(URISyntaxException.class)
     public ResponseEntity<@NonNull ErrorResponse> handleURISyntaxException(URISyntaxException e){
         final ErrorResponse errorResponse = ErrorResponse.builder()
-                .error("bad request")
+                .status("error")
                 .message(e.getMessage())
-                .statusCode(HttpStatus.BAD_REQUEST)
-                .timeStamp(Instant.now())
                 .build();
 
-        return ResponseEntity.status(errorResponse.getStatusCode()).body(errorResponse);
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errorResponse);
     }
 }
